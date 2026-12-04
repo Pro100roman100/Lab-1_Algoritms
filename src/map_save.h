@@ -18,7 +18,9 @@ enum Objects {
 	SkittlePos,
 	BowlingTargetPos,
 	BowlingTargetBigPos,
-	RobotPos
+	RobotPos,
+	WaterFountainPos,
+	SparkPos
 };
 
 class MapSave {

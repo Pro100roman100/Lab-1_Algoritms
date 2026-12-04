@@ -307,6 +307,7 @@
     <ClInclude Include="src\BVH.h" />
     <ClInclude Include="src\dynamic_sphere.h" />
     <ClInclude Include="src\game_object.h" />
+    <ClInclude Include="src\particle_system.h" />
     <ClInclude Include="src\physics_object.h" />
     <ClInclude Include="src\camera_marker.h" />
     <ClInclude Include="src\console.h" />
@@ -325,9 +326,11 @@
     <ClInclude Include="src\robot.h" />
     <ClInclude Include="src\scope_marker.h" />
     <ClInclude Include="src\skittle.h" />
+    <ClInclude Include="src\sparks.h" />
     <ClInclude Include="src\static_cube.h" />
     <ClInclude Include="src\target.h" />
     <ClInclude Include="src\uniform_grid.h" />
+    <ClInclude Include="src\water_fountain.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\animated_model.cpp" />
@@ -345,6 +348,7 @@
     <ClCompile Include="src\log.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\map_save.cpp" />
+    <ClCompile Include="src\particle_system.cpp" />
     <ClCompile Include="src\physics_object.cpp" />
     <ClCompile Include="src\physics_world.cpp" />
     <ClCompile Include="src\player_camera.cpp" />

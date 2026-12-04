@@ -5,6 +5,8 @@
 #include "skittle.h"
 #include "bowling_target.h"
 #include "robot.h"
+#include "water_fountain.h"
+#include "sparks.h"
 #include <cmath>
 
 Editor::Editor() {
@@ -75,6 +77,12 @@ void Editor::Update(Camera3D camera, float deltaTime) {
 	}
 	if (IsKeyPressed(KEY_NINE)) {
 		selectedIndex = selectedIndex == 9 ? 0 : 9;
+	}
+	if (IsKeyPressed(KEY_ZERO)) {
+		selectedIndex = selectedIndex == 10 ? 0 : 10;
+	}
+	if (IsKeyPressed(KEY_MINUS)) {
+		selectedIndex = selectedIndex == 11 ? 0 : 11;
 	}
 
 	SelectObject(selectedIndex);
@@ -195,6 +203,12 @@ void Editor::SelectObject(int index) {
 		break;
 	case 9:
 		currentObject = new Robot({ 0.0f, 0.0f, 0.0f });
+		break;
+	case 10:
+		currentObject = new WaterFountain({ 0.0f, 0.0f, 0.0f });
+		break;
+	case 11:
+		currentObject = new Sparks({ 0.0f, 0.0f, 0.0f });
 		break;
 	default:
 		currentObject = nullptr;

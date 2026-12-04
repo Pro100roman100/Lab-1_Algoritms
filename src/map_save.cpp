@@ -3,6 +3,8 @@
 #include "skittle.h"
 #include "bowling_target.h"
 #include "robot.h"
+#include "water_fountain.h"
+#include "sparks.h"
 
 #include <sstream>
 #include <vector>
@@ -32,7 +34,7 @@ bool MapSave::LoadFromFile(std::string filename) {
 		std::string extra;
 		if (!(record >> type >> position.x >> position.y >> position.z) ||
 			record >> extra ||
-			type < Objects::Cube1x1Pos || type > Objects::RobotPos) {
+			type < Objects::Cube1x1Pos || type > Objects::SparkPos) {
 			LOG("Invalid record in map file " + filename + ".map");
 			return false;
 		}
@@ -86,6 +88,12 @@ bool MapSave::LoadFromFile(std::string filename) {
 			break;
 		case Objects::RobotPos:
 			parcedObjects.push_back(new Robot(object.position));
+			break;
+		case Objects::WaterFountainPos:
+			parcedObjects.push_back(new WaterFountain(object.position));
+			break;
+		case Objects::SparkPos:
+			parcedObjects.push_back(new Sparks(object.position));
 			break;
 		}
 	}
@@ -148,6 +156,12 @@ bool MapSave::SaveToFile(std::string filename) {
 		}
 		else if (auto robot = dynamic_cast<Robot*>(object)) {
 			mapFile << Objects::RobotPos << " " << robot->position.x << " " << robot->position.y << " " << robot->position.z << std::endl;
+		}
+		else if (auto fountain = dynamic_cast<WaterFountain*>(object)) {
+			mapFile << Objects::WaterFountainPos << " " << fountain->position.x << " " << fountain->position.y << " " << fountain->position.z << std::endl;
+		}
+		else if (auto sparks = dynamic_cast<Sparks*>(object)) {
+			mapFile << Objects::SparkPos << " " << sparks->position.x << " " << sparks->position.y << " " << sparks->position.z << std::endl;
 		}
 	}
 

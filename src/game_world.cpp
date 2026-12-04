@@ -1,6 +1,7 @@
 #include "game_world.h"
 #include "enemy_spawner.h"
 #include "camera_marker.h"
+#include "particle_system.h"
 #include <unordered_set>
 
 GameWorld::GameWorld() = default;
@@ -45,6 +46,8 @@ void GameWorld::DrawWorld(Camera3D camera, bool showEditorObjects) {
                 if (!showEditorObjects && dynamic_cast<CameraMarker*>(object) != nullptr) {
                     continue;
                 }
+                if(showEditorObjects && dynamic_cast<DefaultParticle*>(object) != nullptr)
+                    DrawSphere(object->position, 0.5f, ORANGE);
                 if (object != nullptr && object->active && !renderedObjects.contains(object) && (i != 0 || frustum.IsVisible(object->GetBounds()))) {
                     renderedObjects.insert(object);
                     object->Draw();
