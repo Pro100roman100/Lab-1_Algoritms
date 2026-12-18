@@ -135,9 +135,7 @@ void DefaultParticle::DrawParticles(std::vector<Vector3> const& particlePos, std
 	std::vector<float> const& particleDur, size_t particleCount) const {
 	Camera3D camera = PlayerCamera::GetCamera().GetCameraData();
 	for (size_t i = 0; i < particleCount; i++) {
-
 		float scale = (1.f - Clamp((particleDur[i] / particleDuration - 0.5f) * 2.f, 0.f, 1.f)) * particleScale;
-		
 		DrawBillboard(camera, texture, particlePos[i], scale, WHITE);
 	}
 }
@@ -150,6 +148,7 @@ DefaultParticle& DefaultParticle::operator=(DefaultParticle&& other) noexcept {
 	if (this != &other) {
 		texture = other.texture;
 		particleScale = other.particleScale;
+		other.texture = Texture2D{};
 	}
 	return *this;
 }

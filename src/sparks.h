@@ -12,8 +12,9 @@ public:
 			ParticleSystem::GetRandomFloat(-1.f, 1.f)
 			});
 		emiter.coneAngleDeg = 20.f;
+		emiter.emiterRadius = 0.10f;
 		spawnInterval = 0.000001f;
-		SetMaxParticles(100);
-		particleDuration = 1.5f;
+		SetMaxParticles(40);
+		particleDuration = 1.0f;
 	}
 };

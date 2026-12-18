@@ -75,10 +75,13 @@ void GameWorld::PhysicsUpdate()
 void GameWorld::UpdateWorld(float deltaTime) {
     SCOPE_MARKER(Update, Update);
 
-    const std::vector<UpdatableObject*> updateList = updatableObjects;
-    for (auto object : updateList) {
-        if (object != nullptr && object->active) {
-            object->Update(deltaTime);
+    {
+        SCOPE_MARKER(Objects, Update);
+        const std::vector<UpdatableObject*> updateList = updatableObjects;
+        for (auto object : updateList) {
+            if (object != nullptr && object->active) {
+                object->Update(deltaTime);
+            }
         }
     }
 

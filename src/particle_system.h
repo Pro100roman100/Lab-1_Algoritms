@@ -67,7 +67,7 @@ protected:
 	void DrawParticles(std::vector<Vector3> const& particlePos, std::vector<Vector3> const& particleVel, std::vector<float> const& particleDur, size_t particleCount) const override;
 
 private:
-	Vector3 ComputeAcceleration(Vector3 velocity) const;
+	inline Vector3 ComputeAcceleration(Vector3 velocity) const;
 	Texture2D texture;
 	float particleScale;
 };

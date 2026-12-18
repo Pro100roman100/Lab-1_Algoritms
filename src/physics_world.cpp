@@ -9,7 +9,7 @@ void PhysicsWorld::UpdateBVH() {
 }
 
 void PhysicsWorld::Update(float deltaTime) {
-    SCOPE_MARKER(Update, Physics);
+    SCOPE_MARKER(PhysicsUpdate, Update);
 
     if (isUpdated) {
         staticObjects.Update();
@@ -81,7 +81,7 @@ void PhysicsWorld::RemoveObject(PhysicsObject* object) {
 }
 
 void PhysicsWorld::ApplyForces(float deltaTime) {
-    SCOPE_MARKER(ApplyForces, Physics);
+    SCOPE_MARKER(ApplyForces, Update);
     deltaTime = std::min(deltaTime, 0.02f);
 
     for (PhysicsObject* object : dynamicObjects.GetObjects()) {
@@ -102,7 +102,7 @@ void PhysicsWorld::ApplyForces(float deltaTime) {
 }
 
 void PhysicsWorld::CheckCollisions() {
-    SCOPE_MARKER(CheckCollisions, Physics);
+    SCOPE_MARKER(CheckCollisions, Update);
 
     broadPhasePairs.clear();
     currentCollisions.clear();
@@ -115,7 +115,7 @@ void PhysicsWorld::CheckCollisions() {
 }
 
 void PhysicsWorld::BroadPhase() {
-    SCOPE_MARKER(BroadPhase, Physics);
+    SCOPE_MARKER(BroadPhase, Update);
 
     const auto& objs = dynamicObjects.GetObjects();
     for (size_t i = 0; i < objs.size(); ++i) {
@@ -143,7 +143,7 @@ void PhysicsWorld::BroadPhase() {
 }
 
 void PhysicsWorld::NarrowPhase() {
-    SCOPE_MARKER(NarrowPhase, Physics);
+    SCOPE_MARKER(NarrowPhase, Update);
 
     for (const auto& pair : broadPhasePairs) {
         CollisionInfo collision;
@@ -157,7 +157,7 @@ void PhysicsWorld::NarrowPhase() {
 }
 
 void PhysicsWorld::CollisionEvents() {
-    SCOPE_MARKER(CollisionEvents, Physics);
+    SCOPE_MARKER(CollisionEvents, Update);
 
     // Enter / Stay
     for (const CollisionInfo& collision : collisions) {
@@ -188,7 +188,7 @@ void PhysicsWorld::CollisionEvents() {
 }
 
 void PhysicsWorld::SolveCollisions() {
-    SCOPE_MARKER(SolveCollisions, Physics);
+    SCOPE_MARKER(SolveCollisions, Update);
 
     for (const auto& collision : collisions) {
         if (!collision.a || !collision.b)
